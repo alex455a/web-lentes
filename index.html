@@ -132,7 +132,7 @@ p{margin:0;max-width:62ch}a{color:inherit}
 .pan{background:var(--pan);border-radius:36px;padding:24px;display:grid;gap:20px}
 .op.ent span{min-height:56px;text-align:center}
 .pan [hidden]{display:none}.pan select{width:100%;min-height:52px;border:1px solid #8a8a8f;border-radius:99px;padding:0 18px;font:16px Figtree,Arial,sans-serif;background:var(--pan2);color:#fff}
-.ubi{width:100%;min-height:50px;margin-top:10px;border:2px solid var(--sol);border-radius:99px;background:none;color:#fff;font:700 16px Figtree,Arial,sans-serif;cursor:pointer}.ubi:hover{background:#16344b}#mapa{height:300px;margin-top:10px;border-radius:24px;overflow:hidden;background:#1b1b1c}#ubiTxt{font-size:14px;color:var(--sub);margin-top:10px}
+.ubi{width:100%;min-height:50px;margin-top:10px;border:2px solid var(--sol);border-radius:99px;background:none;color:#fff;font:700 16px Figtree,Arial,sans-serif;cursor:pointer}.ubi:hover{background:#16344b}#mapa{height:300px;margin-top:10px;border-radius:24px;overflow:hidden;background:#1b1b1c}#ubiTxt,.nota{font-size:14px;color:var(--sub);margin-top:10px}
 .pan input[type=text]{width:100%;min-height:52px;border:1px solid #8a8a8f;border-radius:99px;padding:0 18px;font:16px Figtree,Arial,sans-serif;background:var(--pan2);color:#fff}
 .guia{margin-top:14px;font-size:16px;background:#16344b;border-radius:24px 24px 24px 6px;padding:18px 24px}.guia b{display:block;color:var(--sol);margin-bottom:4px}
 .tot{font-size:46px;font-weight:800;line-height:1}
@@ -180,6 +180,7 @@ p{margin:0;max-width:62ch}a{color:inherit}
         <div id="mapa" hidden role="region" aria-label="Mapa para marcar el punto de entrega"></div>
         <button type="button" class="ubi" id="ubicar" hidden>Usar mi ubicación actual</button>
         <p id="ubiTxt" role="status">También puedes mandar tu ubicación en el chat de WhatsApp.</p></div>
+      <fieldset><legend>Horario de entrega</legend><div class="op dos ent" id="turnos"></div><p class="nota">Juntamos las entregas de cada turno en una sola salida. La hora exacta se confirma por WhatsApp.</p></fieldset>
       <div><strong id="rmod"></strong><div class="tot" id="rpre"></div></div>
       <a class="btn" id="enviar" target="_blank" rel="noopener">Reservar por WhatsApp</a>
       <small>Se abre el chat con tu pedido escrito; solo tienes que enviarlo. En esta web no se paga nada. WhatsApp: <span id="tel"></span></small>
@@ -212,7 +213,7 @@ footer{background:#111;color:#fff}footer b{font-size:34px;font-weight:800;font-s
   <h2>Antes de comprar</h2>
   <div>
     <details open><summary>¿Son tienda oficial de Ray-Ban o Meta?</summary><p>No. Somos un vendedor independiente. Pregúntanos por el comprobante, el número de serie y la garantía de tu unidad antes de pagar.</p></details>
-    <details><summary>¿Dónde entregan y cómo pago?</summary><p>Entregamos en las estaciones de la Línea 1 del Metro de Lima, el tren eléctrico. Si prefieres otro lugar, indícanos la dirección y confirmamos si llegamos y cuánto cuesta. Día, hora y medio de pago se coordinan por WhatsApp antes de cobrarte.</p></details>
+    <details><summary>¿Dónde entregan y cómo pago?</summary><p>Entregamos en las estaciones de la Línea 1 del Metro de Lima, el tren eléctrico. Si prefieres otro lugar, indícanos la dirección y confirmamos si llegamos y cuánto cuesta. Salimos dos veces al día: de 7 a 9 a. m. y de 6 a 8 p. m. Para la mañana, pide hasta las 8 p. m. del día anterior; para la tarde, hasta las 2 p. m. del mismo día. La fecha queda firme cuando confirmamos el stock por WhatsApp. Ahí también coordinamos el medio de pago.</p></details>
     <details><summary>¿Qué diferencia hay entre Clásico y Transitions?</summary><p>Las lunas Clásico mantienen siempre el mismo tono. Las Transitions son claras en interiores y se oscurecen con la luz del sol. Dentro del auto suelen oscurecerse menos, porque el parabrisas filtra los rayos UV.</p></details>
     <details><summary>¿Necesito un celular?</summary><p>Sí. Se configuran con la app Meta AI, en iPhone o Android compatibles, y con una cuenta. Escríbenos tu modelo y lo revisamos.</p></details>
     <details><summary>¿Puedo ponerles medida?</summary><p>Hay lunas con medida para estos lentes, dentro de cierto rango. Consulta con tu óptica antes de comprar, porque estos precios no la incluyen.</p></details>
@@ -230,6 +231,10 @@ const PRECIOS = {              // soles
   '1Clásico': 1050, '1Transitions': 1250,
   '2Clásico': 1550, '2Transitions': 1650
 };
+const TURNOS = [               // dos salidas al día; corte: hora límite para pedir; dias: 1 = sale al día siguiente
+  { hora: '7 a 9 a. m.', corte: 20, dias: 1 },
+  { hora: '6 a 8 p. m.', corte: 14, dias: 0 }
+];
 /* ====================== */
 {
 const $ = i => document.getElementById(i), soles = n => 'S/\u00a0' + n.toLocaleString('en-US');
@@ -320,26 +325,36 @@ $('ubicar').onclick = () => {
   }, () => dice('No pudimos leer tu ubicación. Revisa el permiso del navegador, escribe la dirección o mándala en el chat.'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
 };
 
+// Horarios: próxima fecha de cada turno, con la hora de Lima
+$('turnos').innerHTML = TURNOS.map((t, i) => `<label><input type="radio" name="h" id="h${i}" value="${i}"${i ? '' : ' checked'}><span>${t.hora}<em id="f${i}" style="font-style:normal;font-weight:400;font-size:14px"></em></span></label>`).join('');
+const fecha = (t, largo) => {
+  const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Lima' }));
+  const n = t.dias + (d.getHours() >= t.corte ? 1 : 0);
+  d.setDate(d.getDate() + n);
+  return largo ? d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' }) : (n === 0 ? 'Hoy, ' : n === 1 ? 'Mañana, ' : '') + d.toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric' });
+};
+
 // Reserva
 const val = n => +document.querySelector(`[name=${n}]:checked`).value;
 $('tel').textContent = WHATSAPP.replace(/^51(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
 const pinta = () => {
   const [g, l, txt] = MOD[val('m')], [cn, cf] = COL[val('c')], n = $('nombre').value.trim(), otro = val('e') === 1, est = $('estacion').value, d = $('direccion').value.trim(), p = soles(PRECIOS[g + l]);
   $('cajaEst').hidden = otro; $('cajaDir').hidden = !otro; if (otro) cargarMapa();
+  TURNOS.forEach((t, i) => { $('f' + i).textContent = fecha(t); }); const tur = TURNOS[val('h')];
   $('aro').setAttribute('stroke', `url(#${cf})`); for (const i of ['puente', 'varillas']) $(i).setAttribute('fill', cf === 'fcarey' ? 'url(#fcarey)' : COL[val('c')][2]);
   $('lunas').setAttribute('fill', l === 'Clásico' ? 'url(#lC)' : 'url(#lT)');
   $('datos').innerHTML = [['Cámara','12 MP'],['Video',g === 1 ? '1080p' : '3K'],['Batería',g === 1 ? 'Hasta 4 h' : 'Hasta 8 h'],['Lunas',l === 'Clásico' ? 'Tono fijo' : 'Se adaptan']].map(([a,b]) => `<div>${a}<b>${b}</b></div>`).join('');
   $('rmod').textContent = `Ray-Ban Meta Gen ${g} ${l}, ${cn.toLowerCase()}`; $('rpre').textContent = p;
   $('guia').textContent = `${txt} Al reservar confirmamos si hay stock en ${cn.toLowerCase()}, la garantía y la entrega.`;
-  const msg = ['Hola, este es mi pedido:', `• Modelo: Ray-Ban Meta Gen ${g} ${l}`, `• Color preferido: ${cn}`, `• Precio: ${p.replace('\u00a0', ' ')}`, n && `• Nombre: ${n}`, otro ? `• Entrega en otro lugar: ${d || 'por coordinar'}` : `• Entrega: ${est ? 'estación ' + est + ' (Línea 1)' : 'estación del tren por coordinar'}`, otro && mapa && `• Mi ubicación: ${mapa}`, '¿Me confirman stock, garantía y entrega?'].filter(Boolean).join('\n');
+  const msg = ['Hola, este es mi pedido:', `• Modelo: Ray-Ban Meta Gen ${g} ${l}`, `• Color preferido: ${cn}`, `• Precio: ${p.replace('\u00a0', ' ')}`, n && `• Nombre: ${n}`, otro ? `• Entrega en otro lugar: ${d || 'por coordinar'}` : `• Entrega: ${est ? 'estación ' + est + ' (Línea 1)' : 'estación del tren por coordinar'}`, otro && mapa && `• Mi ubicación: ${mapa}`, `• Horario: ${fecha(tur, true)}, de ${tur.hora}`, '¿Me confirman stock, garantía y entrega?'].filter(Boolean).join('\n');
   $('enviar').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 };
 $('form').oninput = pinta;
 $('form').onchange = e => { if (e.target.type === 'radio') { const s = $('scan'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); } };
 $('form').onsubmit = e => { e.preventDefault(); $('enviar').focus(); };
-const inicio = d => { if (d && d.v === 2) { $('m' + d.m).checked = $('c' + d.c).checked = true; $('nombre').value = d.n; if (d.t) { $('e' + d.e).checked = true; $('estacion').value = d.t.est; $('direccion').value = d.t.dir; } } pinta(); sim(); };
+const inicio = d => { if (d && d.v === 2) { $('m' + d.m).checked = $('c' + d.c).checked = true; $('nombre').value = d.n; if (d.t) { $('e' + d.e).checked = true; $('estacion').value = d.t.est; $('direccion').value = d.t.dir; $('h' + (d.t.h || 0)).checked = true; } } pinta(); sim(); };
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ v: 2, m: val('m'), c: val('c'), n: $('nombre').value, e: val('e'), t: { est: $('estacion').value, dir: $('direccion').value } }));
+hot?.snapshot?.(() => ({ v: 2, m: val('m'), c: val('c'), n: $('nombre').value, e: val('e'), t: { est: $('estacion').value, dir: $('direccion').value, h: val('h') } }));
 hot?.ready ? hot.ready(inicio) : inicio(hot?.data);
 }
 </script>

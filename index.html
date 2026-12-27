@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirada lentes inteligentes</title>
+<meta name="claude:search" content="Tienda web de lentes inteligentes Ray-Ban Meta en Perú, de un vendedor independiente. Muestra cuatro modelos con precio en soles, compara Gen 1 y Gen 2, simula cómo se oscurecen las lunas con el sol y permite elegir modelo y color para reservar por WhatsApp. Página en grafito degradado con textos blancos, botones redondeados, acento azul y una ilustración grande de lentes negros. Landing page, catálogo, ecommerce.">
+<meta name="description" content="Lentes inteligentes Ray-Ban Meta Gen 1 y Gen 2 en Perú, desde S/ 1,050. Elige tu modelo y pide por WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Grafito degradado + blanco + azul claro como acento */
+:root{color-scheme:dark;--sol:#3dafff;--neg:#111;--mar:#3dafff;--bg:#1b1b1c;--ink:#fff;--sub:#c2c2c7;--line:#4b4b50;--pan:#3a3a3d;--pan2:#29292b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:99px;background:var(--mar);color:#0b0b0c;font:700 16px/1.2 Figtree,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#8bcfff}
+:focus-visible{outline:3px solid var(--mar);outline-offset:3px;box-shadow:0 0 0 3px #111}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(#6b6b6d,#5c5c5e 55%,#1b1b1c 92%);color:#fff;overflow:hidden}
+.hero nav{display:flex;gap:8px 24px;align-items:center;padding:14px max(5vw,16px,calc((100vw - 1240px)/2))}
+.hero nav b{font-size:23px;font-weight:800;font-stretch:122%;letter-spacing:-.03em;margin-right:auto}
+.hero nav a{padding:11px 0;font-weight:600;text-underline-offset:5px}
+.intro,.sim{position:relative;z-index:1}
+.intro{display:grid;justify-items:center;text-align:center;gap:18px;padding:clamp(18px,3vw,40px) max(5vw,16px,calc((100vw - 1240px)/2)) 0}
+.intro h1{max-width:17ch}.intro p{font-size:18px;margin-bottom:18px}
+.pic{overflow:visible;display:block;width:min(1240px,112vw);margin:clamp(6px,2vw,24px) 50% 0;transform:translateX(-50%);height:auto}
+.sim{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;color:#fff;padding:10px max(5vw,16px,calc((100vw - 1240px)/2))}
+.sim>*{background:var(--pan);border-radius:36px;padding:10px 24px;min-height:72px}
+.sim label{display:flex;gap:14px;align-items:center;flex:1 1 300px;font-weight:600}
+.sim input{flex:1;height:44px;accent-color:var(--sol);cursor:pointer}
+.sim .seg{display:flex;align-items:center;padding:8px}
+.seg button{flex:1 0 auto;min-height:56px;padding:0 20px;border:0;border-radius:99px;background:none;color:#fff;font:700 16px Figtree,Arial,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#111}
+.sim output{flex:1 1 260px;display:flex;align-items:center;color:#e4e4e7}
+@media(max-width:640px){.hero nav a:not(:first-of-type){display:none}}
+</style>
+<header class="hero" id="inicio">
+  <nav aria-label="Principal"><b class="marca">Mirada</b><a href="#modelos">Catálogo</a><a href="#comparar">Comparar</a><a href="#dudas">Dudas</a></nav>
+  <div class="intro">
+    <h1>Graba, escucha y pregunta sin sacar el celular</h1>
+    <div><p>Lentes inteligentes Ray-Ban Meta en Perú, desde S/&nbsp;1,050. Eliges modelo y color, y reservas por WhatsApp.</p><a class="btn" href="#modelos">Elegir mis lentes</a></div>
+  </div>
+  <svg class="pic" viewBox="0 0 1280 520" role="img" aria-label="Ilustración de unos lentes negros. En las lunas se ve el atardecer sobre el mar y los acantilados.">
+    <defs>
+      <path id="l" d="M196 150Q370 112 556 152Q580 268 526 352Q474 408 366 402Q250 396 216 312Q190 240 196 150Z"/>
+      <clipPath id="c"><use href="#l"/><use href="#l" transform="matrix(-1 0 0 1 1280 0)"/></clipPath>
+      <linearGradient id="s" x2="0" y2="1"><stop stop-color="#858b92"/><stop offset="1" stop-color="#e6e9ec"/></linearGradient>
+      <linearGradient id="m" x2="0" y2="1"><stop stop-color="#52616e"/><stop offset="1" stop-color="#28323b"/></linearGradient>
+      <linearGradient id="f" x2="0" y2="1"><stop stop-color="#3a3a3a"/><stop offset=".45" stop-color="#111"/></linearGradient>
+    </defs>
+    <circle id="halo" cx="640" cy="250" r="250" fill="#fff" opacity=".35"/>
+    <ellipse cx="640" cy="478" rx="500" ry="20" fill="#000" opacity=".4"/>
+    <path d="M176 176L-1120 -112V-44L176 236ZM1104 176l1296-288v68l-1296 280Z" fill="#111"/>
+    <path d="M176 176L-1120 -112v9L176 187ZM1104 176l1296-288v9l-1296 290Z" fill="#8f8f92"/>
+    <g clip-path="url(#c)">
+      <path d="M150 90h980v200H150Z" fill="url(#s)"/>
+      <circle id="astro" cx="850" cy="220" r="44" fill="#ffffff"/>
+      <path d="M150 268h980v170H150Z" fill="url(#m)"/>
+      <path d="M690 290h300M760 312h200M800 336h110M330 330h150M400 356h120" stroke="#c9d3dc" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 196Q250 178 330 196L372 226Q410 236 440 262L470 284Q340 296 250 340L150 420Z" fill="#747478"/>
+      <path d="M150 196Q250 178 330 196L372 226Q300 216 150 232Z" fill="#5c5c60"/>
+      <path d="M214 226l26 84M270 222l22 76M322 224l18 62M372 236l14 50" stroke="#4c4c50" stroke-width="9" stroke-linecap="round"/>
+      <path d="M182 186v-52h34v50M224 184v-76h30v74M264 183v-40h36v44" fill="#dcdcdf"/>
+      <path d="M150 420Q250 330 470 284Q360 330 290 430Z" fill="#b8b8bc"/>
+      <path d="M1010 268q50-34 130-30v30Z" fill="#6f767d"/>
+      <rect id="tinte" x="150" y="90" width="980" height="350" fill="#1c1a22" opacity=".1"/>
+      <path d="M250 100h70L200 420h-70ZM350 100h22L252 420h-22ZM860 100h70L810 420h-70ZM960 100h22L862 420h-22Z" fill="#fff" opacity=".16"/>
+    </g>
+    <g fill="none" stroke="#85858a" stroke-width="46" stroke-linejoin="round"><use href="#l"/><use href="#l" transform="matrix(-1 0 0 1 1280 0)"/></g>
+    <g fill="none" stroke="url(#f)" stroke-width="42" stroke-linejoin="round"><use href="#l"/><use href="#l" transform="matrix(-1 0 0 1 1280 0)"/></g>
+    <path d="M556 134Q640 116 724 134V206Q640 160 556 206Z" fill="#1c1c1c"/>
+    <path d="M184 134Q370 94 562 134Q640 118 718 134Q910 94 1096 134" fill="none" stroke="#a5a5a8" stroke-width="5" stroke-linecap="round"/>
+    <g><circle cx="196" cy="160" r="17" fill="#050505" stroke="#666" stroke-width="3"/><circle cx="196" cy="160" r="8" fill="#29407e"/><circle cx="192" cy="156" r="3" fill="#fff"/><circle cx="1084" cy="160" r="11" fill="#fff" stroke="#666" stroke-width="4"/></g>
+  </svg>
+  <div class="sim">
+    <div class="seg" role="group" aria-label="Tipo de luna"><button id="simC" aria-pressed="false">Clásico</button><button id="simT" aria-pressed="true">Transitions</button></div>
+    <label for="sol">Más sol<input id="sol" type="range" min="0" max="100" value="35"></label>
+    <output id="simTxt" for="sol"></output>
+  </div>
+</header>
+
+<main>
+<style>
+.usos>div{background:var(--pan2);border-radius:32px;padding:24px}
+.usos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.usos svg{width:64px;height:64px;display:block;margin-bottom:14px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.usos .y{fill:var(--sol);stroke:#fff}.usos p{color:var(--sub);margin-top:6px}
+@media(max-width:860px){.usos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:420px){.usos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <h2>Lo que haces con ellos puestos</h2>
+  <div class="usos">
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><rect class="y" x="6" y="18" width="38" height="30" rx="7"/><path d="M44 30l14-9v24l-14-9"/></svg><h3>Fotos y video</h3><p>Cámara de 12 MP a la altura de tus ojos. Una luz avisa a los demás cuando grabas.</p></div>
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 38v-6a24 24 0 0148 0v6"/><rect class="y" x="6" y="34" width="13" height="20" rx="5"/><rect class="y" x="45" y="34" width="13" height="20" rx="5"/></svg><h3>Música y llamadas</h3><p>Parlantes abiertos en las varillas: escuchas tu audio y también la calle.</p></div>
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><path class="y" d="M8 12h48v32H32L18 56V44H8Z"/><path d="M22 28h.1M32 28h.1M42 28h.1" stroke="#111" stroke-width="6"/></svg><h3>Meta AI por voz</h3><p>Haces preguntas en voz alta. Las funciones dependen del país, el idioma y la app.</p></div>
+    <div><svg viewBox="0 0 64 64" aria-hidden="true"><path class="y" d="M32 6q20 24 20 34a20 20 0 01-40 0Q12 30 32 6Z"/><path d="M24 42a9 9 0 008 8" stroke="#111"/></svg><h3>Resisten salpicaduras</h3><p>Protección IPX4: aguantan sudor y llovizna. No son para nadar ni sumergir.</p></div>
+  </div>
+</section>
+
+<style>
+.mod{background:linear-gradient(#1b1b1c,#3f3f42)}
+.conf{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;margin-top:32px;align-items:start}
+.esc{position:relative;border-radius:36px;background:linear-gradient(#c3c3c7,#6a6a6e 70%,#3a3a3d);overflow:hidden}
+.esc>svg{display:block;width:100%;height:auto}
+.giro{transform-origin:640px 330px;animation:giro 40s linear infinite}@keyframes giro{to{transform:rotate(1turn)}}
+.scan{position:absolute;inset:0 auto 0 0;width:3px;background:var(--sol);opacity:0;pointer-events:none}
+.scan.on{animation:scan .8s ease-out}@keyframes scan{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+.datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 16px 16px}
+.datos div{background:#1b1b1c;border-radius:20px;padding:12px 14px;font-size:14px;color:var(--sub)}
+.datos b{display:block;color:#fff;font-size:18px;line-height:1.2}
+.col{background:var(--pan);border-radius:32px;padding:20px 24px;margin-top:14px}
+.conf fieldset{border:0;margin:0}.pan fieldset{padding:0}.conf legend{float:left;width:100%}.conf legend+div{clear:both}.conf legend,.conf .t{font-weight:700;margin-bottom:10px;padding:0;display:block}
+.op{display:grid;gap:10px}.op.dos,.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.op.cua{grid-template-columns:repeat(4,minmax(0,1fr))}
+.op label{position:relative}.op input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:flex;flex-direction:column;justify-content:center;min-height:76px;padding:10px 18px;border-radius:26px;background:var(--pan2);border:2px solid transparent;font-weight:700;line-height:1.3}
+.op span b{font-size:21px}
+.op.cua span{align-items:center;text-align:center;font-size:14px;padding:12px 4px;gap:8px}.op i{width:34px;height:34px;border-radius:50%;border:2px solid #fff}
+.op input:checked+span{border-color:var(--sol);background:#16344b}
+.op input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.pan{background:var(--pan);border-radius:36px;padding:24px;display:grid;gap:20px}
+.op.ent span{min-height:56px;text-align:center}
+.pan [hidden]{display:none}.pan select{width:100%;min-height:52px;border:1px solid #8a8a8f;border-radius:99px;padding:0 18px;font:16px Figtree,Arial,sans-serif;background:var(--pan2);color:#fff}
+.ubi{width:100%;min-height:50px;margin-top:10px;border:2px solid var(--sol);border-radius:99px;background:none;color:#fff;font:700 16px Figtree,Arial,sans-serif;cursor:pointer}.ubi:hover{background:#16344b}#mapa{height:300px;margin-top:10px;border-radius:24px;overflow:hidden;background:#1b1b1c}#ubiTxt{font-size:14px;color:var(--sub);margin-top:10px}
+.pan input[type=text]{width:100%;min-height:52px;border:1px solid #8a8a8f;border-radius:99px;padding:0 18px;font:16px Figtree,Arial,sans-serif;background:var(--pan2);color:#fff}
+.guia{margin-top:14px;font-size:16px;background:#16344b;border-radius:24px 24px 24px 6px;padding:18px 24px}.guia b{display:block;color:var(--sol);margin-bottom:4px}
+.tot{font-size:46px;font-weight:800;line-height:1}
+.pan .btn{width:100%;min-height:60px;font-size:18px}.pan small{font-size:14px;color:var(--sub);text-align:center}
+@media(max-width:900px){.conf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.datos,.op.cua{grid-template-columns:repeat(2,minmax(0,1fr))}.pan{padding:18px}.op span{padding:10px 14px}}
+</style>
+<section class="band mod" id="modelos">
+  <h2>Elige tus lentes y resérvalos</h2>
+  <form class="conf" id="form">
+    <div>
+      <div class="esc">
+        <svg viewBox="0 60 1280 480" role="img" aria-labelledby="rmod">
+          <defs>
+            <pattern id="fcarey" width="260" height="200" patternUnits="userSpaceOnUse"></pattern>
+            <linearGradient id="fgris" x2="0" y2="1"><stop stop-color="#eef1f4"/><stop offset="1" stop-color="#9aa3ad"/></linearGradient>
+            <linearGradient id="fcaramelo" x2="0" y2="1"><stop stop-color="#d79a5b"/><stop offset="1" stop-color="#8f5526"/></linearGradient>
+            <linearGradient id="lC" x2="1" y2="1"><stop stop-color="#eef6fb"/><stop offset="1" stop-color="#b7cfde"/></linearGradient>
+            <linearGradient id="lT" x2="1" y2="0"><stop stop-color="#dcebf4"/><stop offset="1" stop-color="#25232d"/></linearGradient>
+          </defs>
+          <g fill="none" stroke="#fff"><circle cx="640" cy="330" r="190" opacity=".35" stroke-width="2"/><circle class="giro" cx="640" cy="330" r="236" stroke-width="6" stroke-dasharray="4 26" opacity=".6"/><circle class="giro" cx="640" cy="330" r="290" stroke="#3dafff" stroke-width="4" stroke-dasharray="180 1642"/></g>
+          <ellipse cx="640" cy="480" rx="470" ry="16" opacity=".3"/>
+          <g id="varillas"><path d="M176 176L-1120 -112V-44L176 236ZM1104 176l1296-288v68l-1296 280Z"/></g>
+          <g id="lunas" opacity=".88"><use href="#l"/><use href="#l" transform="matrix(-1 0 0 1 1280 0)"/></g>
+          <path d="M270 170h60L236 350l-24-50ZM780 170h60L742 366l-30-34Z" fill="#fff" opacity=".28"/>
+          <g id="aro" fill="none" stroke-width="42" stroke-linejoin="round"><use href="#l"/><use href="#l" transform="matrix(-1 0 0 1 1280 0)"/></g>
+          <path id="puente" d="M556 134Q640 116 724 134V206Q640 160 556 206Z"/>
+          <path d="M184 134Q370 94 562 134Q640 118 718 134Q910 94 1096 134" fill="none" stroke="#fff" opacity=".45" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="196" cy="160" r="17" fill="#050505" stroke="#777" stroke-width="3"/><circle cx="196" cy="160" r="8" fill="#29407e"/><circle cx="1084" cy="160" r="11" fill="#fff" stroke="#666" stroke-width="4"/>
+          <circle cx="196" cy="160" r="30" fill="none" stroke="#3dafff" stroke-width="4"/>
+        </svg>
+        <div class="datos" id="datos"></div>
+        <div class="scan" id="scan"></div>
+      </div>
+      <fieldset class="col"><legend>Color preferido</legend><div class="op cua" id="colores"></div></fieldset>
+      <div class="guia" role="status"><b>Asistente automático</b><span id="guia"></span></div>
+    </div>
+    <div class="pan">
+      <fieldset><legend>Modelo</legend><div class="op dos" id="lista"></div></fieldset>
+      <label><span class="t">Tu nombre</span><input type="text" id="nombre" autocomplete="given-name" maxlength="60"></label>
+      <fieldset><legend>Entrega</legend><div class="op dos ent"><label><input type="radio" name="e" id="e0" value="0" checked><span>Estación del tren</span></label><label><input type="radio" name="e" id="e1" value="1"><span>Otro lugar</span></label></div></fieldset>
+      <label id="cajaEst"><span class="t">Estación de la Línea 1</span><select id="estacion"></select></label>
+      <div id="cajaDir" hidden><label><span class="t">Dirección y distrito</span><input type="text" id="direccion" autocomplete="street-address" maxlength="140"></label>
+        <button type="button" class="ubi" id="buscar" hidden>Buscar en el mapa</button>
+        <div id="mapa" hidden role="region" aria-label="Mapa para marcar el punto de entrega"></div>
+        <button type="button" class="ubi" id="ubicar" hidden>Usar mi ubicación actual</button>
+        <p id="ubiTxt" role="status">También puedes mandar tu ubicación en el chat de WhatsApp.</p></div>
+      <div><strong id="rmod"></strong><div class="tot" id="rpre"></div></div>
+      <a class="btn" id="enviar" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+      <small>Se abre el chat con tu pedido escrito; solo tienes que enviarlo. En esta web no se paga nada. WhatsApp: <span id="tel"></span></small>
+    </div>
+  </form>
+  <p style="margin-top:18px;font-size:14px;color:var(--sub)">Precios por unidad en soles. Imagen y colores ilustrativos, sujetos a stock: antes de comprar te enviamos fotos reales de tu unidad.</p>
+</section>
+
+<style>
+.cmp{display:grid;grid-template-columns:1fr 1.6fr;gap:32px 64px}
+.fila{margin-bottom:26px}.fila h3{margin-bottom:10px}
+.bar{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;margin-top:7px;font-weight:600}
+.bar i{display:flex;align-items:center;font-style:normal;height:38px;border-radius:99px;padding:0 16px;white-space:nowrap;background:#55555a;color:#fff}
+.bar.b i{background:var(--sol);color:#0b0b0c}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cmp" id="comparar">
+  <div><h2>La Gen 2 dura el doble y graba mejor</h2><p style="margin-top:18px;color:var(--sub)">Si los usarás para escuchar música, llamadas y videos cortos, la Gen 1 cumple y cuesta menos. Si grabas seguido o pasas el día fuera, conviene la Gen 2.</p><p style="margin-top:14px;color:var(--sub)">Las dos comparten cámara de 12 MP, 32 GB de memoria y cinco micrófonos.</p></div>
+  <div id="barras"></div>
+</section>
+
+<style>
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:28px 64px}
+.faq details{border-top:2px solid var(--line)}.faq details:last-child{border-bottom:2px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:18px}.faq details p{padding-bottom:20px;color:var(--sub)}
+footer{background:#111;color:#fff}footer b{font-size:34px;font-weight:800;font-stretch:122%;letter-spacing:-.03em}footer p{margin-top:12px;font-size:14px;color:#ccc;max-width:80ch}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="dudas">
+  <h2>Antes de comprar</h2>
+  <div>
+    <details open><summary>¿Son tienda oficial de Ray-Ban o Meta?</summary><p>No. Somos un vendedor independiente. Pregúntanos por el comprobante, el número de serie y la garantía de tu unidad antes de pagar.</p></details>
+    <details><summary>¿Dónde entregan y cómo pago?</summary><p>Entregamos en las estaciones de la Línea 1 del Metro de Lima, el tren eléctrico. Si prefieres otro lugar, indícanos la dirección y confirmamos si llegamos y cuánto cuesta. Día, hora y medio de pago se coordinan por WhatsApp antes de cobrarte.</p></details>
+    <details><summary>¿Qué diferencia hay entre Clásico y Transitions?</summary><p>Las lunas Clásico mantienen siempre el mismo tono. Las Transitions son claras en interiores y se oscurecen con la luz del sol. Dentro del auto suelen oscurecerse menos, porque el parabrisas filtra los rayos UV.</p></details>
+    <details><summary>¿Necesito un celular?</summary><p>Sí. Se configuran con la app Meta AI, en iPhone o Android compatibles, y con una cuenta. Escríbenos tu modelo y lo revisamos.</p></details>
+    <details><summary>¿Puedo ponerles medida?</summary><p>Hay lunas con medida para estos lentes, dentro de cierto rango. Consulta con tu óptica antes de comprar, porque estos precios no la incluyen.</p></details>
+  </div>
+</section>
+</main>
+<footer class="band"><b class="marca">Mirada</b><p>Vendedor independiente en Perú. Ray-Ban, Meta y Transitions son marcas de sus respectivos dueños; esta web no está afiliada a ellos ni cuenta con su respaldo.</p></footer>
+
+<script>
+/* ===== EDITA AQUÍ ===== */
+const NEGOCIO = 'Mirada';      // nombre de tu tienda
+const WHATSAPP = '51943010423'; // código de país (51) + número, sin signos
+const CLAVE_MAPA = '';         // clave de Google Maps restringida a tu dominio (ver README)
+const PRECIOS = {              // soles
+  '1Clásico': 1050, '1Transitions': 1250,
+  '2Clásico': 1550, '2Transitions': 1650
+};
+/* ====================== */
+{
+const $ = i => document.getElementById(i), soles = n => 'S/\u00a0' + n.toLocaleString('en-US');
+document.querySelectorAll('.marca').forEach(e => e.textContent = NEGOCIO);
+
+// Simulador de lunas
+let tipo = 'T';
+const sim = () => {
+  const v = $('sol').value / 100;
+  $('tinte').setAttribute('opacity', tipo === 'T' ? .04 + v * .72 : .1);
+  $('halo').setAttribute('opacity', .05 + v * .22); $('halo').setAttribute('r', 200 + v * 170);
+  $('astro').setAttribute('cy', 250 - v * 80);
+  $('simC').setAttribute('aria-pressed', tipo === 'C'); $('simT').setAttribute('aria-pressed', tipo === 'T');
+  $('simTxt').textContent = tipo === 'C' ? 'Clásico: el tono no cambia con el sol.' : v < .3 ? 'Transitions: casi claras con poca luz.' : v < .7 ? 'Transitions: se van oscureciendo.' : 'Transitions: oscuras a pleno sol.';
+};
+$('sol').oninput = sim; $('simC').onclick = () => { tipo = 'C'; sim(); }; $('simT').onclick = () => { tipo = 'T'; sim(); };
+
+// Catálogo
+const MOD = [
+  [1,'Clásico','La Gen 1 Clásico es la más económica: fotos, música y llamadas, con lunas que no cambian de tono.'],
+  [1,'Transitions','Con la Gen 1 Transitions usas un solo par: lunas claras en interiores y oscuras al sol.'],
+  [2,'Clásico','La Gen 2 Clásico dura el doble que la Gen 1 y graba en 3K. Las lunas no cambian de tono.'],
+  [2,'Transitions','La Gen 2 Transitions es la más completa: más batería, video 3K y lunas que se oscurecen al sol.']];
+const COL = [['Negro','f','#161616'],['Carey','fcarey','#7a4120'],['Gris translúcido','fgris','#c3cad1'],['Caramelo','fcaramelo','#b87a40']];
+$('lista').innerHTML = MOD.map(([g,l],i) => `<label><input type="radio" name="m" id="m${i}" value="${i}"${i === 2 ? ' checked' : ''}><span>Gen ${g} ${l}<b>${soles(PRECIOS[g+l])}</b></span></label>`).join('');
+$('colores').innerHTML = COL.map(([n,,h],i) => `<label><input type="radio" name="c" id="c${i}" value="${i}"${i ? '' : ' checked'}><span><i style="background:${h}"></i>${n}</span></label>`).join('');
+
+// Manchas del carey, siempre iguales
+let sem = 7; const az = (a, b) => a + (sem = sem * 16807 % 2147483647) / 2147483647 * (b - a);
+$('fcarey').innerHTML = '<path d="M0 0h260v200H0Z" fill="#2e1910"/>' + [['#5a3019',26,20],['#8a4d22',18,13],['#b87333',12,7]].map(([c,n,r]) => Array.from({ length: n }, () => `<ellipse cx="${az(24, 236)}" cy="${az(18, 182)}" rx="${az(r / 2, r)}" ry="${az(r / 4, r / 2)}" fill="${c}" opacity=".65"/>`).join('')).join('');
+
+// Comparación (ancho en % del máximo)
+$('barras').innerHTML = [['Batería de los lentes',50,'Hasta 4 h','Hasta 8 h'],['Carga extra con el estuche',67,'Hasta 32 h','Hasta 48 h'],['Resolución máxima de video',48,'1080p','3K']]
+  .map(([t,p,a,b]) => `<div class="fila"><h3>${t}</h3><div class="bar">Gen 1<i style="width:${p}%">${a}</i></div><div class="bar b">Gen 2<i>${b}</i></div></div>`).join('');
+
+// Entrega: estaciones de la Línea 1, de sur a norte. Borra las que no atiendas.
+const EST = ['Villa El Salvador','Parque Industrial','Pumacahua','Villa María','María Auxiliadora','San Juan','Atocongo','Jorge Chávez','Ayacucho','Cabitos','Angamos','San Borja Sur','La Cultura','Arriola','Gamarra','Miguel Grau','El Ángel','Presbítero Maestro','Caja de Agua','Pirámide del Sol','Los Jardines','Los Postes','San Carlos','San Martín','Santa Rosa','Bayóvar'];
+$('estacion').innerHTML = '<option value="">Elige una estación</option>' + EST.map(e => `<option>${e}</option>`).join('');
+let mapa = '', gmapa, pin, geo, pedido;
+const publicada = window.self === window.top;   // el mapa y la ubicación no funcionan dentro de una vista previa
+const dice = t => { $('ubiTxt').textContent = t; };
+$('ubicar').hidden = !(navigator.geolocation && publicada);
+
+// Marca el punto, mueve el mapa y lo suma al pedido
+const marcar = (lat, lng, t) => {
+  mapa = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+  if (gmapa) { const p = { lat, lng }; pin.setPosition(p); pin.setVisible(true); gmapa.panTo(p); if (gmapa.getZoom() < 16) gmapa.setZoom(16); }
+  dice(t); pinta();
+};
+// Escribe la dirección del punto marcado, solo si el cliente no puso una
+const direccionDe = (lat, lng) => geo?.geocode({ location: { lat, lng } }, (res, ok) => {
+  if (ok === 'OK' && res[0] && !$('direccion').value.trim()) { $('direccion').value = res[0].formatted_address.slice(0, 140); pinta(); }
+});
+const sinMapa = () => { $('mapa').hidden = $('buscar').hidden = true; gmapa = geo = null; dice('El mapa no está disponible ahora. Escribe tu dirección o manda tu ubicación en el chat.'); };
+window.gm_authFailure = sinMapa;                 // clave inválida, dominio no permitido o facturación inactiva
+window.mapaListo = () => {
+  $('mapa').hidden = $('buscar').hidden = false;
+  gmapa = new google.maps.Map($('mapa'), { center: { lat: -12.0464, lng: -77.0428 }, zoom: 11, streetViewControl: false, mapTypeControl: false, gestureHandling: 'cooperative' });
+  pin = new google.maps.Marker({ map: gmapa, draggable: true, visible: false, title: 'Punto de entrega' });
+  geo = new google.maps.Geocoder();
+  const elegir = e => { const lat = e.latLng.lat(), lng = e.latLng.lng(); marcar(lat, lng, 'Punto marcado. Puedes arrastrarlo para ajustarlo.'); direccionDe(lat, lng); };
+  gmapa.addListener('click', elegir); pin.addListener('dragend', elegir);
+  dice('Toca el mapa para marcar dónde te lo entregamos.');
+};
+// Google cobra por carga: el mapa se pide una sola vez y solo si eligen "Otro lugar"
+const cargarMapa = () => {
+  if (pedido || !CLAVE_MAPA || !publicada) return;
+  pedido = true;
+  const e = document.createElement('script');
+  e.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(CLAVE_MAPA)}&loading=async&callback=mapaListo&language=es&region=PE`;
+  e.async = true; e.onerror = sinMapa; document.head.append(e);
+};
+$('buscar').onclick = () => {
+  const t = $('direccion').value.trim();
+  if (!t) { dice('Escribe primero la dirección y el distrito.'); $('direccion').focus(); return; }
+  geo.geocode({ address: t, componentRestrictions: { country: 'PE' } }, (res, ok) => {
+    if (ok === 'REQUEST_DENIED') { $('buscar').hidden = true; return dice('Toca el mapa para marcar el punto de entrega.'); } // Geocoding API sin activar
+    if (ok !== 'OK' || !res[0]) return dice('No encontramos esa dirección. Agrega el distrito o toca el mapa.');
+    const p = res[0].geometry.location; marcar(p.lat(), p.lng(), 'Revisa el punto y arrástralo si no es exacto.');
+  });
+};
+$('ubicar').onclick = () => {
+  dice('Buscando tu ubicación…');
+  navigator.geolocation.getCurrentPosition(({ coords: c }) => {
+    $('ubicar').textContent = 'Actualizar mi ubicación';
+    marcar(c.latitude, c.longitude, `Ubicación agregada a tu pedido, con un margen de unos ${Math.round(c.accuracy)} m.`);
+    direccionDe(c.latitude, c.longitude);
+  }, () => dice('No pudimos leer tu ubicación. Revisa el permiso del navegador, escribe la dirección o mándala en el chat.'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+};
+
+// Reserva
+const val = n => +document.querySelector(`[name=${n}]:checked`).value;
+$('tel').textContent = WHATSAPP.replace(/^51(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3');
+const pinta = () => {
+  const [g, l, txt] = MOD[val('m')], [cn, cf] = COL[val('c')], n = $('nombre').value.trim(), otro = val('e') === 1, est = $('estacion').value, d = $('direccion').value.trim(), p = soles(PRECIOS[g + l]);
+  $('cajaEst').hidden = otro; $('cajaDir').hidden = !otro; if (otro) cargarMapa();
+  $('aro').setAttribute('stroke', `url(#${cf})`); for (const i of ['puente', 'varillas']) $(i).setAttribute('fill', cf === 'fcarey' ? 'url(#fcarey)' : COL[val('c')][2]);
+  $('lunas').setAttribute('fill', l === 'Clásico' ? 'url(#lC)' : 'url(#lT)');
+  $('datos').innerHTML = [['Cámara','12 MP'],['Video',g === 1 ? '1080p' : '3K'],['Batería',g === 1 ? 'Hasta 4 h' : 'Hasta 8 h'],['Lunas',l === 'Clásico' ? 'Tono fijo' : 'Se adaptan']].map(([a,b]) => `<div>${a}<b>${b}</b></div>`).join('');
+  $('rmod').textContent = `Ray-Ban Meta Gen ${g} ${l}, ${cn.toLowerCase()}`; $('rpre').textContent = p;
+  $('guia').textContent = `${txt} Al reservar confirmamos si hay stock en ${cn.toLowerCase()}, la garantía y la entrega.`;
+  const msg = ['Hola, este es mi pedido:', `• Modelo: Ray-Ban Meta Gen ${g} ${l}`, `• Color preferido: ${cn}`, `• Precio: ${p.replace('\u00a0', ' ')}`, n && `• Nombre: ${n}`, otro ? `• Entrega en otro lugar: ${d || 'por coordinar'}` : `• Entrega: ${est ? 'estación ' + est + ' (Línea 1)' : 'estación del tren por coordinar'}`, otro && mapa && `• Mi ubicación: ${mapa}`, '¿Me confirman stock, garantía y entrega?'].filter(Boolean).join('\n');
+  $('enviar').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+};
+$('form').oninput = pinta;
+$('form').onchange = e => { if (e.target.type === 'radio') { const s = $('scan'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); } };
+$('form').onsubmit = e => { e.preventDefault(); $('enviar').focus(); };
+const inicio = d => { if (d && d.v === 2) { $('m' + d.m).checked = $('c' + d.c).checked = true; $('nombre').value = d.n; if (d.t) { $('e' + d.e).checked = true; $('estacion').value = d.t.est; $('direccion').value = d.t.dir; } } pinta(); sim(); };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ v: 2, m: val('m'), c: val('c'), n: $('nombre').value, e: val('e'), t: { est: $('estacion').value, dir: $('direccion').value } }));
+hot?.ready ? hot.ready(inicio) : inicio(hot?.data);
+}
+</script>
+</body>
+</html>

@@ -167,7 +167,7 @@ p{margin:0;max-width:62ch}a{color:inherit}
         <div class="datos" id="datos"></div>
         <div class="scan" id="scan"></div>
       </div>
-      <fieldset class="col"><legend>Color preferido</legend><div class="op cua" id="colores"></div></fieldset>
+      <fieldset class="col"><legend>Color disponible</legend><div class="op cua" id="colores"></div></fieldset>
       <div class="guia" role="status"><b>Asistente automático</b><span id="guia"></span></div>
     </div>
     <div class="pan">
@@ -186,7 +186,7 @@ p{margin:0;max-width:62ch}a{color:inherit}
       <small>Se abre el chat con tu pedido escrito; solo tienes que enviarlo. En esta web no se paga nada. WhatsApp: <span id="tel"></span></small>
     </div>
   </form>
-  <p style="margin-top:18px;font-size:14px;color:var(--sub)">Precios por unidad en soles. Imagen y colores ilustrativos, sujetos a stock: antes de comprar te enviamos fotos reales de tu unidad.</p>
+  <p style="margin-top:18px;font-size:14px;color:var(--sub)">Precios por unidad en soles. Imágenes ilustrativas. Desde 3 unidades hay descuento: consúltalo por WhatsApp.</p>
 </section>
 
 <style>
@@ -212,8 +212,8 @@ footer{background:#111;color:#fff}footer b{font-size:34px;font-weight:800;font-s
 <section class="band faq" id="dudas">
   <h2>Antes de comprar</h2>
   <div>
-    <details open><summary>¿Son tienda oficial de Ray-Ban o Meta?</summary><p>No. Somos un vendedor independiente. Pregúntanos por el comprobante, el número de serie y la garantía de tu unidad antes de pagar.</p></details>
-    <details><summary>¿Dónde entregan y cómo pago?</summary><p>Entregamos en las estaciones de la Línea 1 del Metro de Lima, el tren eléctrico. Si prefieres otro lugar, indícanos la dirección y confirmamos si llegamos y cuánto cuesta. Salimos dos veces al día: de 10 a. m. a 12 p. m. y de 4 a 6 p. m. Para la mañana, pide hasta las 8 p. m. del día anterior; para la tarde, hasta las 12 del mediodía del mismo día. La fecha queda firme cuando confirmamos el stock por WhatsApp. Ahí también coordinamos el medio de pago.</p></details>
+    <details open><summary>¿Son tienda oficial de Ray-Ban o Meta?</summary><p>No. Somos un vendedor independiente. Los lentes son nuevos, vienen sellados en su caja y los entregamos con boleta electrónica y 5 meses de garantía.</p></details>
+    <details><summary>¿Dónde entregan y cómo pago?</summary><p>Entregamos en las estaciones de la Línea 1 del Metro de Lima, el tren eléctrico. Si prefieres otro lugar, tiene un costo adicional según la dirección, que te confirmamos antes. Entregamos todos los días, también domingos y feriados. Salimos dos veces al día: de 10 a. m. a 12 p. m. y de 4 a 6 p. m. Para la mañana, pide hasta las 8 p. m. del día anterior; para la tarde, hasta las 12 del mediodía del mismo día. Pagas contraentrega: separas tu pedido con S/ 20 por Yape o Plin, que se descuentan del total, y cancelas el saldo al recibir. La fecha queda firme cuando verificamos esos S/ 20.</p></details>
     <details><summary>¿Qué diferencia hay entre Clásico y Transitions?</summary><p>Las lunas Clásico mantienen siempre el mismo tono. Las Transitions son claras en interiores y se oscurecen con la luz del sol. Dentro del auto suelen oscurecerse menos, porque el parabrisas filtra los rayos UV.</p></details>
     <details><summary>¿Necesito un celular?</summary><p>Sí. Se configuran con la app Meta AI, en iPhone o Android compatibles, y con una cuenta. Escríbenos tu modelo y lo revisamos.</p></details>
     <details><summary>¿Puedo ponerles medida?</summary><p>Hay lunas con medida para estos lentes, dentro de cierto rango. Consulta con tu óptica antes de comprar, porque estos precios no la incluyen.</p></details>
@@ -258,7 +258,7 @@ const MOD = [
   [1,'Transitions','Con la Gen 1 Transitions usas un solo par: lunas claras en interiores y oscuras al sol.'],
   [2,'Clásico','La Gen 2 Clásico dura el doble que la Gen 1 y graba en 3K. Las lunas no cambian de tono.'],
   [2,'Transitions','La Gen 2 Transitions es la más completa: más batería, video 3K y lunas que se oscurecen al sol.']];
-const COL = [['Negro','f','#161616'],['Carey','fcarey','#7a4120'],['Gris translúcido','fgris','#c3cad1'],['Caramelo','fcaramelo','#b87a40']];
+const COL = [['Negro','f','#161616']]; // para sumar otro: ['Carey','fcarey','#7a4120'], ['Gris translúcido','fgris','#c3cad1'], ['Caramelo','fcaramelo','#b87a40']
 $('lista').innerHTML = MOD.map(([g,l],i) => `<label><input type="radio" name="m" id="m${i}" value="${i}"${i === 2 ? ' checked' : ''}><span>Gen ${g} ${l}<b>${soles(PRECIOS[g+l])}</b></span></label>`).join('');
 $('colores').innerHTML = COL.map(([n,,h],i) => `<label><input type="radio" name="c" id="c${i}" value="${i}"${i ? '' : ' checked'}><span><i style="background:${h}"></i>${n}</span></label>`).join('');
 
@@ -345,8 +345,8 @@ const pinta = () => {
   $('lunas').setAttribute('fill', l === 'Clásico' ? 'url(#lC)' : 'url(#lT)');
   $('datos').innerHTML = [['Cámara','12 MP'],['Video',g === 1 ? '1080p' : '3K'],['Batería',g === 1 ? 'Hasta 4 h' : 'Hasta 8 h'],['Lunas',l === 'Clásico' ? 'Tono fijo' : 'Se adaptan']].map(([a,b]) => `<div>${a}<b>${b}</b></div>`).join('');
   $('rmod').textContent = `Ray-Ban Meta Gen ${g} ${l}, ${cn.toLowerCase()}`; $('rpre').textContent = p;
-  $('guia').textContent = `${txt} Al reservar confirmamos si hay stock en ${cn.toLowerCase()}, la garantía y la entrega.`;
-  const msg = ['Hola, este es mi pedido:', `• Modelo: Ray-Ban Meta Gen ${g} ${l}`, `• Color preferido: ${cn}`, `• Precio: ${p.replace('\u00a0', ' ')}`, n && `• Nombre: ${n}`, otro ? `• Entrega en otro lugar: ${d || 'por coordinar'}` : `• Entrega: ${est ? 'estación ' + est + ' (Línea 1)' : 'estación del tren por coordinar'}`, otro && mapa && `• Mi ubicación: ${mapa}`, `• Horario: ${fecha(tur, true)}, de ${tur.hora}`, '¿Me confirman stock, garantía y entrega?'].filter(Boolean).join('\n');
+  $('guia').textContent = `${txt} Nuevos, sellados y con 5 meses de garantía. Es contraentrega: separas con S/ 20 y pagas ${soles(PRECIOS[g + l] - 20)} al recibir.`;
+  const msg = ['Hola, este es mi pedido:', `• Modelo: Ray-Ban Meta Gen ${g} ${l}`, `• Color: ${cn}`, `• Precio: ${p.replace('\u00a0', ' ')}`, n && `• Nombre: ${n}`, otro ? `• Entrega en otro lugar: ${d || 'por coordinar'}` : `• Entrega: ${est ? 'estación ' + est + ' (Línea 1)' : 'estación del tren por coordinar'}`, otro && mapa && `• Mi ubicación: ${mapa}`, `• Horario: ${fecha(tur, true)}, de ${tur.hora}`, '¿Me confirman stock, garantía y entrega?'].filter(Boolean).join('\n');
   $('enviar').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 };
 $('form').oninput = pinta;

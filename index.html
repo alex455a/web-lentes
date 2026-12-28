@@ -44,6 +44,7 @@ p{margin:0;max-width:62ch}a{color:inherit}
 .sim output{flex:1 1 260px;display:flex;align-items:center;color:#e4e4e7}
 @media(max-width:640px){.hero nav a:not(:first-of-type){display:none}}
 </style>
+<script>function quita(i){const s=i.closest("section");i.closest("li").remove();if(!s.querySelector("li"))s.hidden=true}</script>
 <header class="hero" id="inicio">
   <nav aria-label="Principal"><b class="marca">Mirada</b><a href="#modelos">Catálogo</a><a href="#fotos">Fotos</a><a href="#comparar">Comparar</a><a href="#dudas">Dudas</a></nav>
   <div class="intro">
@@ -106,6 +107,20 @@ p{margin:0;max-width:62ch}a{color:inherit}
     <div><svg viewBox="0 0 64 64" aria-hidden="true"><path class="y" d="M8 12h48v32H32L18 56V44H8Z"/><path d="M22 28h.1M32 28h.1M42 28h.1" stroke="#111" stroke-width="6"/></svg><h3>Meta AI por voz</h3><p>Haces preguntas en voz alta. Las funciones dependen del país, el idioma y la app.</p></div>
     <div><svg viewBox="0 0 64 64" aria-hidden="true"><path class="y" d="M32 6q20 24 20 34a20 20 0 01-40 0Q12 30 32 6Z"/><path d="M24 42a9 9 0 008 8" stroke="#111"/></svg><h3>Resisten salpicaduras</h3><p>Protección IPX4: aguantan sudor y llovizna. No son para nadar ni sumergir.</p></div>
   </div>
+</section>
+
+<style>
+.look ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.look img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:32px}
+.look p{margin-top:14px;font-size:14px;color:var(--sub)}
+@media(max-width:640px){.look ul{grid-template-columns:1fr;gap:12px}.look img{border-radius:22px}}
+</style>
+<section class="band look" id="look" style="padding-top:0">
+  <ul>
+    <li><img src="portada.jpg" alt="Dos Ray-Ban Meta junto a su estuche de carga" width="1000" height="1251" onerror="quita(this)"></li>
+    <li><img src="puestos.jpg" alt="Hombre en la calle con unos Ray-Ban Meta negros puestos" width="1000" height="1251" onerror="quita(this)"></li>
+  </ul>
+  <p>Imágenes referenciales, hechas con IA. Solo vendemos en negro; abajo están las fotos reales.</p>
 </section>
 
 <style>
@@ -200,12 +215,12 @@ p{margin:0;max-width:62ch}a{color:inherit}
   <h2>Así se ven de verdad</h2>
   <p style="margin-top:14px;color:var(--sub)">Fotos reales, con su estuche de carga y su caja. Pregúntanos por WhatsApp qué estilo hay en el modelo que elijas.</p>
   <ul>
-    <li><figure><img src="foto-1.jpg" alt="Ray-Ban Meta Wayfarer negro mate, lunas claras" width="900" height="1200" loading="lazy" onerror="this.closest('li').remove()"><figcaption>Wayfarer negro mate, lunas claras</figcaption></figure></li>
-    <li><figure><img src="foto-2.jpg" alt="Ray-Ban Meta Wayfarer negro brillante, lunas verde oscuro" width="900" height="1200" loading="lazy" onerror="this.closest('li').remove()"><figcaption>Wayfarer negro brillante, lunas verde oscuro</figcaption></figure></li>
-    <li><figure><img src="foto-7.jpg" alt="Ray-Ban Meta Wayfarer negro mate, lunas polarizadas" width="900" height="1200" loading="lazy" onerror="this.closest('li').remove()"><figcaption>Wayfarer negro mate, lunas polarizadas</figcaption></figure></li>
-    <li><figure><img src="foto-4.jpg" alt="Ray-Ban Meta Headliner negro brillante, lunas claras" width="900" height="1200" loading="lazy" onerror="this.closest('li').remove()"><figcaption>Headliner negro brillante, lunas claras</figcaption></figure></li>
-    <li><figure><img src="foto-6.jpg" alt="Ray-Ban Meta Skyler negro brillante, lunas verde oscuro" width="900" height="1200" loading="lazy" onerror="this.closest('li').remove()"><figcaption>Skyler negro brillante, lunas verde oscuro</figcaption></figure></li>
-    <li><figure><img src="foto-3.jpg" alt="Ray-Ban Meta La cámara, de cerca" width="900" height="1200" loading="lazy" onerror="this.closest('li').remove()"><figcaption>La cámara, de cerca</figcaption></figure></li>
+    <li><figure><img src="foto-1.jpg" alt="Ray-Ban Meta Wayfarer negro mate, lunas claras" width="900" height="1200" onerror="quita(this)"><figcaption>Wayfarer negro mate, lunas claras</figcaption></figure></li>
+    <li><figure><img src="foto-2.jpg" alt="Ray-Ban Meta Wayfarer negro brillante, lunas verde oscuro" width="900" height="1200" onerror="quita(this)"><figcaption>Wayfarer negro brillante, lunas verde oscuro</figcaption></figure></li>
+    <li><figure><img src="foto-7.jpg" alt="Ray-Ban Meta Wayfarer negro mate, lunas polarizadas" width="900" height="1200" onerror="quita(this)"><figcaption>Wayfarer negro mate, lunas polarizadas</figcaption></figure></li>
+    <li><figure><img src="foto-4.jpg" alt="Ray-Ban Meta Headliner negro brillante, lunas claras" width="900" height="1200" onerror="quita(this)"><figcaption>Headliner negro brillante, lunas claras</figcaption></figure></li>
+    <li><figure><img src="foto-6.jpg" alt="Ray-Ban Meta Skyler negro brillante, lunas verde oscuro" width="900" height="1200" onerror="quita(this)"><figcaption>Skyler negro brillante, lunas verde oscuro</figcaption></figure></li>
+    <li><figure><img src="foto-3.jpg" alt="Ray-Ban Meta La cámara, de cerca" width="900" height="1200" onerror="quita(this)"><figcaption>La cámara, de cerca</figcaption></figure></li>
   </ul>
 </section>
 
@@ -258,7 +273,6 @@ const TURNOS = [               // dos salidas al día; corte: hora límite para 
 /* ====================== */
 {
 const $ = i => document.getElementById(i), soles = n => 'S/\u00a0' + n.toLocaleString('en-US');
-addEventListener('load', () => { if (!document.querySelector('.fotos li')) document.querySelector('.fotos').hidden = true; });
 document.querySelectorAll('.marca').forEach(e => e.textContent = NEGOCIO);
 
 // Simulador de lunas
